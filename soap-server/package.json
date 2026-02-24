@@ -1,0 +1,13 @@
+{
+  "name": "soap-server",
+  "version": "1.0.0",
+  "description": "Servidor SOAP simple",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.1",
+    "soap": "^1.0.0"
+  }
+}

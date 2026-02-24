@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="ea1b5513-c72a-462d-9c31-6994cbe7bff7" activeEnvironment="Default" name="SOAPui" resourceRoot="" soapui-version="5.9.1" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="6897217c-098b-4f6c-bb7e-731e9b240d92" wsaVersion="NONE" name="UsersBinding" type="wsdl" bindingName="{http://example.com/users}UsersBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:3002/wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:3002/wsdl"><con:part><con:url>http://localhost:3002/wsdl</con:url><con:content><![CDATA[<definitions targetNamespace="http://example.com/users" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://example.com/users" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <types>
+    <xsd:schema targetNamespace="http://example.com/users">
+      <xsd:element name="GetUser">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetUserResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="user" type="tns:UserType"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateUser">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="name" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateUserResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="user" type="tns:UserType"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:complexType name="UserType">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="email" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </types>
+  <message name="GetUserRequest">
+    <part name="parameters" element="tns:GetUser"/>
+  </message>
+  <message name="GetUserResponse">
+    <part name="parameters" element="tns:GetUserResponse"/>
+  </message>
+  <message name="CreateUserRequest">
+    <part name="parameters" element="tns:CreateUser"/>
+  </message>
+  <message name="CreateUserResponse">
+    <part name="parameters" element="tns:CreateUserResponse"/>
+  </message>
+  <portType name="UsersPortType">
+    <operation name="GetUser">
+      <input message="tns:GetUserRequest"/>
+      <output message="tns:GetUserResponse"/>
+    </operation>
+    <operation name="CreateUser">
+      <input message="tns:CreateUserRequest"/>
+      <output message="tns:CreateUserResponse"/>
+    </operation>
+  </portType>
+  <binding name="UsersBinding" type="tns:UsersPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetUser">
+      <soap:operation soapAction="GetUser"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="CreateUser">
+      <soap:operation soapAction="CreateUser"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="UsersService">
+    <port name="UsersPort" binding="tns:UsersBinding">
+      <soap:address location="http://localhost:3002/wsdl"/>
+    </port>
+  </service>
+</definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:3002/wsdl</con:endpoint></con:endpoints><con:operation id="1becf37b-6263-44ab-9768-26df3d4da570" isOneWay="false" action="CreateUser" name="CreateUser" bindingOperationName="CreateUser" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="88838e27-a893-4f75-94e5-63e5adf98140" name="Create"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <CreateUser xmlns="http://example.com/users">
+      <name>Jose López</name>
+      <email>carlos@example.com</email>
+    </CreateUser>
+  </soap:Body>
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="CreateUser"/><con:wsrmConfig version="1.2"/></con:call><con:call id="67d04977-35d3-47cb-b550-e1ab1cfa1dd6" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:user="http://example.com/users">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <user:CreateUser>\r
+         <name>?</name>\r
+         <email>?</email>\r
+      </user:CreateUser>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="CreateUser"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="a2a5cb9f-081a-47f9-8a71-9f24c7d816e7" isOneWay="false" action="GetUser" name="GetUser" bindingOperationName="GetUser" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="2ac69fe8-2450-42a5-9ab2-e3e7e1d18abc" name="Get"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <GetUser xmlns="http://example.com/users">
+      <id>3</id>
+    </GetUser>
+  </soap:Body>
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="GetUser"/><con:wsrmConfig version="1.2"/></con:call><con:call id="0cc98bba-eace-46be-bf03-c0356dc375e8" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:user="http://example.com/users">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <user:GetUser>\r
+         <id>?</id>\r
+      </user:GetUser>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="GetUser"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:testSuite id="8f2e944f-79ea-4181-86a4-a38e3051d7b1" name="UsersBinding TestSuite"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="81643757-293c-4895-ba43-c96b4b257f67" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="CreateUser TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="823ef1ff-af39-42e5-a284-ca384b15ea1c" name="CreateUser"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>UsersBinding</con:interface><con:operation>CreateUser</con:operation><con:request name="CreateUser" id="4e563329-0b5e-437a-a626-31fb37a7e5d6"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:user="http://example.com/users">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <user:CreateUser>\r
+         <name>JuanSho</name>\r
+         <email>js@sad.com</email>\r
+      </user:CreateUser>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig action="CreateUser" mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:testStep type="request" id="50a0cb9d-89a6-4236-8d04-e0fdbfd58869" name="CreateUser - Create"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>UsersBinding</con:interface><con:operation>CreateUser</con:operation><con:request name="CreateUser - Create" outgoingWss="" incomingWss="" timeout="" sslKeystore="" useWsAddressing="false" useWsReliableMessaging="false" wssPasswordType="" id="3dbb3417-9418-4320-90ab-e677d258443c"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <CreateUser xmlns="http://example.com/users">
+      <name>Jose López</name>
+      <email>carlos@example.com</email>
+    </CreateUser>
+  </soap:Body>
+</soap:Envelope>]]></con:request><con:assertion type="SOAP Response" id="dcfe7a03-505e-4f9b-9a16-ad6ea3b460e4" name="SOAP Response"/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="CreateUser"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="e90c44c8-33a6-4b11-b669-6d3fb57eef8f" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="GetUser TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="7702b1e8-5b09-4d85-a68c-1dcd6f4e6899" name="GetUser"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>UsersBinding</con:interface><con:operation>GetUser</con:operation><con:request name="GetUser" id="2c718444-39f9-413a-a76a-19d90a5966f2"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:3002/wsdl</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:user="http://example.com/users">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <user:GetUser>\r
+         <id>?</id>\r
+      </user:GetUser>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:wsaConfig action="GetUser"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

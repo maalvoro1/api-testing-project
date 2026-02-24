@@ -1,0 +1,13 @@
+{
+  "name": "api-testing-project",
+  "version": "1.0.0",
+  "description": "Proyecto para pruebas de APIs REST y SOAP",
+  "scripts": {
+    "start:rest": "cd rest-server && npm start",
+    "start:soap": "cd soap-server && npm start",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
